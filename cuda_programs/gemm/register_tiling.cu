@@ -15,7 +15,22 @@
  * of global memory accesses and shared memory accesses.
  * For instance, the first column of A and the first row of B will be multiplied 
  * and stored in registers
+ * For instance,
+ * A = [1 2 3
+ *      4 5 6
  * 
+ *      7 8 9
+ *     10 11 12]
+ * 
+ * B = [7 8    13 14
+ *     9 10    15 16
+ *     11 12   17 18]
+ * 
+ * for tile = 0 and block 0, we compute 
+ * acc = [1 4].T @ [7 8]
+ * for tile = 1 and block 0, we compute
+ * acc = [2 5].T @ [9 10] and so on and so forth until 
+ * we have computed the entire output tile of C
  */
 __global__ void register_tiling_matmul(const float *A, const float *B, float *C, int M, int N, int K){
     // thread indices within the block
