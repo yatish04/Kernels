@@ -31,6 +31,8 @@
  * for tile = 1 and block 0, we compute
  * acc = [2 5].T @ [9 10] and so on and so forth until 
  * we have computed the entire output tile of C
+ * 
+ * And at the end number of acc*2 == output dims
  */
 __global__ void register_tiling_matmul(const float *A, const float *B, float *C, int M, int N, int K){
     // thread indices within the block
