@@ -1,97 +1,174 @@
-# GPU Kernel Programming & ML Systems Practice
+# GPU Kernel Programming — Interview Preparation
 
-## Objective
+## P0 — GPU Fundamentals
 
-## 1. GPU Architecture and CUDA Fundamentals
+- [x] CPU vs GPU execution
+- [x] SMs, CUDA cores, Tensor Cores
+- [x] Grids, blocks, threads, warps, lanes
+- [x] Thread indexing and SIMT
+- [ ] Memory hierarchy and data movement
+- [ ] Memory coalescing and alignment
+- [ ] Shared-memory bank conflicts
+- [ ] Warp scheduling, divergence, latency hiding
+- [ ] Occupancy, register pressure, spilling
+- [ ] Synchronization and race conditions
+- [ ] Warp shuffles and atomics
+- [ ] Arithmetic intensity and roofline model
 
-- [ ] CPU vs GPU execution model
-- [ ] Streaming Multiprocessors (SMs)
-- [ ] CUDA cores and Tensor Cores
-- [ ] Grid, blocks, threads, warps, and lanes
-- [ ] Thread indexing and multidimensional grids
-- [ ] SIMT execution model
-- [ ] Warp scheduling and latency hiding
-- [ ] Warp divergence
-- [ ] Occupancy and resource constraints
-- [ ] Memory hierarchy: HBM, L2, L1, shared memory, registers
-- [ ] Global-memory coalescing
-- [ ] Shared-memory banks and bank conflicts
-- [ ] Register pressure and register spilling
-- [ ] Arithmetic intensity
-- [ ] Memory-bound vs compute-bound kernels
+## P0 — Kernel Coding
 
-### CUDA Programming Primitives
-
-- [ ] Kernel launch configuration
-- [ ] `__global__`, `__device__`, `__host__`
-- [ ] `__shared__`
-- [ ] `__syncthreads()`
-- [ ] `__syncwarp()`
-- [ ] `__shfl_sync()`
-- [ ] `__shfl_down_sync()`
-- [ ] `__shfl_xor_sync()`
-- [ ] `__ballot_sync()` and active masks
-- [ ] Atomic operations
-- [ ] Vectorized memory access (`float2`, `float4`)
-- [ ] Asynchronous memory copies
-- [ ] CUDA streams and events
-
-## 2. Core Kernel Implementations
-
-### 2.1 Matrix Multiplication (GEMM)
-
-Primary kernel for understanding GPU optimization.
+### 1. GEMM
 
 - [x] Naive GEMM
-- [x] Shared-memory tiled GEMM
-- [x] Register tiling: 1D and 2D concepts
-- [x] 2×2 register-tiled GEMM implementation walkthrough
-- [ ] Implement register-tiled GEMM independently
-- [ ] Configurable block and register tile dimensions
-- [ ] Optimizing global-memory coalescing
-- [ ] Shared-memory bank conflict analysis
-- [ ] Vectorized global-memory loads
-- [ ] Loop unrolling
-- [ ] Double buffering
-- [ ] Asynchronous copies (`cp.async`)
-- [ ] Software pipelining
-- [ ] Warp-level tiling
-- [ ] Warp specialization: producer/consumer model
-- [ ] Tensor Core GEMM: WMMA and MMA
-- [ ] Hopper architecture: TMA and WGMMA concepts
-- [ ] Split-K GEMM and cross-block reduction
-- [ ] Batched GEMM
-- [ ] GEMM epilogue fusion
-- [ ] Benchmark against cuBLAS
-
-Key questions:
-
-- Why does shared-memory tiling reduce global-memory traffic?
-- Why does register tiling reduce shared-memory traffic?
-- How do block dimensions affect performance?
-- Why not maximize register tile size?
-- How can memory movement overlap computation?
-- How do Tensor Cores differ from CUDA cores?
-
-### 2.2 Softmax
-
-Primary kernel for understanding parallel reductions and numerical stability.
-
-- [ ] Naive softmax
-- [ ] Numerically stable softmax
-- [ ] Shared-memory max reduction
-- [ ] Shared-memory sum reduction
-- [ ] Tree reduction
-- [ ] Warp-level reduction using shuffle instructions
-- [ ] Block-level reduction across multiple warps
-- [ ] Online softmax
+- [x] Shared-memory tiling
+- [x] Register tiling walkthrough
+- [ ] Independent register-tiled implementation
 - [ ] Vectorized loads and stores
+- [ ] Boundary handling
+- [ ] Coalescing and bank conflict optimization
+- [ ] GEMM performance analysis
+
+### 2. Parallel Reduction
+
+- [ ] Naive reduction
+- [ ] Shared-memory tree reduction
+- [ ] Warp shuffle reduction
+- [ ] Block-level reduction
+- [ ] Cross-block reduction
+
+### 3. Softmax
+
+- [ ] Numerically stable softmax
+- [ ] Parallel max and sum reductions
+- [ ] Warp-level softmax
 - [ ] Fused softmax
-- [ ] Handling arbitrary row lengths
-- [ ] Long-row and short-row optimization strategies
+- [ ] Online softmax
 
-Key questions:
+### 4. RMSNorm / LayerNorm
 
-- Why subtract the maximum before exponentiation?
-- How do warp shuffles eliminate shared-memory accesses?
-- How do we reduce
+- [ ] Naive implementations
+- [ ] Parallel reductions
+- [ ] Vectorized memory access
+- [ ] Residual and normalization fusion
+- [ ] FP32 accumulation
+
+### 5. Matrix Transpose
+
+- [ ] Naive transpose
+- [x] Shared-memory tiled transpose walkthrough
+- [x] Padding and bank conflict concepts
+- [ ] Independent implementation
+- [ ] Coalesced reads and writes
+
+### 6. FlashAttention
+
+- [ ] Naive attention
+- [ ] Tiled attention
+- [ ] Online softmax
+- [ ] Running maximum and accumulator rescaling
+- [ ] Memory complexity and IO analysis
+- [ ] Prefill vs decode attention
+
+## P0 — Performance Engineering
+
+- [ ] Compute-bound vs memory-bound
+- [ ] FLOPs, TFLOPS, effective bandwidth
+- [ ] Roofline calculations
+- [ ] Occupancy and resource constraints
+- [ ] Nsight Compute and Nsight Systems
+- [ ] Correctness testing and benchmarking
+- [ ] Identifying bottlenecks from profiling metrics
+
+## P1 — Advanced CUDA
+
+Understand the motivation, execution model, and trade-offs. Implement basic examples where useful.
+
+- [ ] Double buffering
+- [ ] Asynchronous memory copies
+- [ ] Software pipelining
+- [ ] Warp specialization
+- [ ] Tensor Core programming
+- [ ] Split-K GEMM
+- [ ] Mixed precision and quantization
+- [ ] Persistent kernels
+- [ ] CUDA Graphs
+- [ ] CUTLASS and Triton
+
+## P1 — LLM Inference Systems
+
+- [ ] Transformer computation and memory requirements
+- [ ] GEMM vs GEMV
+- [ ] Prefill vs decode
+- [ ] KV cache and PagedAttention
+- [ ] MHA, GQA, MQA
+- [ ] Continuous batching and chunked prefill
+- [ ] Prefix caching
+- [ ] Speculative decoding
+- [ ] Sparse attention and MoE
+- [ ] Tensor, pipeline, and expert parallelism
+- [ ] NCCL, NVLink, PCIe, RDMA
+- [ ] Distributed KV cache and P/D disaggregation
+- [ ] TTFT, TPOT, throughput, latency
+
+## P2 — Specialized Topics
+
+Study after mastering P0 and P1.
+
+- [ ] TMA and WGMMA
+- [ ] Thread-block clusters
+- [ ] Advanced asynchronous barriers
+- [ ] Multi-stage pipelines
+- [ ] Shared-memory swizzling
+- [ ] Prefix sum, histogram, Top-K
+- [ ] RoPE and embedding kernels
+- [ ] Sparse GEMM and MoE dispatch
+
+## Supplementary Modular GPU Puzzles
+
+[Modular GPU Puzzles](https://puzzles.modular.com/)
+
+| Puzzles | Topic | Priority |
+|---|---|---|
+| 7, 8 | Indexing and shared memory | P0 |
+| 12, 15 | Parallel reductions | P0 |
+| 16 | Matrix multiplication | P0 |
+| 18, 19 | Softmax and attention | P0 |
+| 22 | Kernel fusion | P0 |
+| 24–27 | Warp and block operations | P0 |
+| 30–32 | Profiling, occupancy, bank conflicts | P0 |
+| 35 | Memory alignment | P0 |
+| 28, 29 | Async memory and barriers | P1 |
+| 33 | Tensor Cores | P1 |
+| 14, 34 | Prefix sum and clusters | P2 |
+
+## Project Deep Dives
+
+- [ ] Distributed KV cache and RDMA
+- [ ] LLM inference runtime
+- [ ] IVF-based sparse attention
+- [ ] CUDA DSL and K-means scoring kernels
+
+## Learning Methodology
+
+For each topic:
+
+1. Introduce the concept and motivation.
+2. Explain using color-coded diagrams and small examples.
+3. Provide relevant interview questions and answers.
+4. Implement the kernel in CUDA.
+5. Analyze correctness, memory movement, and performance.
+6. Practice independent implementation.
+
+Avoid excessive intermediate questions. Prioritize interview-relevant implementations over production-level complexity.
+
+## Resources
+
+- [CUDA Programming Guide](https://docs.nvidia.com/cuda/cuda-c-programming-guide/)
+- [CUDA Best Practices](https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/)
+- [Modular GPU Puzzles](https://puzzles.modular.com/)
+- [CUTLASS](https://github.com/NVIDIA/cutlass)
+- [Triton Tutorials](https://triton-lang.org/main/getting-started/tutorials/)
+
+## Current Topic
+
+GEMM — Vectorized memory loads.
