@@ -60,9 +60,9 @@ __device__ __forceinline__ void loadTile(float *A, float *B, float *As, float *B
 }
 
 /**
- * A is of dimension M X K
- * B is of dimension K X N
- * C is of dimension M X N
+ * A is of dimension M X N
+ * B is of dimension N X K
+ * C is of dimension M X K
  *
  */
 
