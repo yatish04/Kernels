@@ -1,4 +1,4 @@
-# GPU Kernel Programming — Interview Preparation
+# GPU Kernel Programming
 
 ## P0 — GPU Fundamentals
 
