@@ -1,0 +1,1 @@
+When providing inline code completions, only suggest the current single line of code. Never generate multi-line blocks or complete entire functions at once.
